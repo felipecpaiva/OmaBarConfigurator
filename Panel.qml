@@ -1447,7 +1447,12 @@ Item {
     WlrLayershell.keyboardFocus: !root.opened ? WlrKeyboardFocus.None
       : root.pinned ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
     // Pinned, only the card takes input; the rest of the screen stays usable.
-    mask: Region { item: root.pinned ? card : null }
+    // Unpinned, the size is needed: a Region with no item and no size takes no clicks.
+    mask: Region {
+      item: root.pinned ? card : null
+      width: win.width
+      height: win.height
+    }
 
     anchors { top: true; bottom: true; left: true; right: true }
 
